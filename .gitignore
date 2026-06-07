@@ -27,3 +27,6 @@ Thumbs.db
 
 # --- Node (caso seja usado no frontend) ---
 node_modules/
+
+# --- Ferramentas / config local ---
+.claude/
