@@ -1,0 +1,132 @@
+version: '3.8'
+
+services:
+  # --- INFRAESTRUTURA ---
+
+  # Base de Dados Centralizada (PostgreSQL)
+              database:
+                image: postgres:15-alpine
+                container_name: ms-database
+                environment:
+                  POSTGRES_USER: admin
+                  POSTGRES_PASSWORD: password123
+                volumes:
+                  # Script que cria as BDs automaticamente (auth_db, trip_db, etc.)
+                  - ./docker-init/init.sql:/docker-entrypoint-initdb.d/init.sql
+                  - postgres-data:/var/lib/postgresql/data
+                ports:
+                  - "5432:5432"
+                healthcheck:
+                  test: ["CMD-SHELL", "pg_isready -U admin"]
+                  interval: 10s
+                  timeout: 5s
+                  retries: 5
+
+  # Service Discovery (Eureka Server)
+              service-discovery:
+                build: ./service-discovery
+                container_name: ms-discovery
+                ports:
+                  - "8761:8761"
+                environment:
+                  - EUREKA_CLIENT_REGISTER_WITH_EUREKA=false
+                  - EUREKA_CLIENT_FETCH_REGISTRY=false
+                healthcheck:
+                  test: ["CMD-SHELL", "wget -qO- http://localhost:8761/actuator/health | grep -q UP || exit 1"]
+                  interval: 10s
+                  timeout: 5s
+                  retries: 10
+                  start_period: 30s
+
+  # API Gateway
+              api-gateway:
+                build: ./api-gateway
+                container_name: ms-gateway
+                ports:
+                  - "8080:8080" # Ponto de entrada da API
+                depends_on:
+                  service-discovery:
+                    condition: service_healthy
+                environment:
+                  - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://service-discovery:8761/eureka/
+                  - SERVER_PORT=8080
+
+  # --- MICROSERVIÇOS FUNCIONAIS ---
+
+              auth-service:
+                build: ./auth-service
+                depends_on:
+                  database:
+                    condition: service_healthy
+                  service-discovery:
+                    condition: service_healthy
+                environment:
+                  - SPRING_DATASOURCE_URL=jdbc:postgresql://database:5432/auth_db
+                  - SPRING_DATASOURCE_USERNAME=admin
+                  - SPRING_DATASOURCE_PASSWORD=password123
+                  - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://service-discovery:8761/eureka/
+
+              trip-service: # Vertente Car Pooling
+                build: ./trip-service
+                depends_on:
+                  database:
+                    condition: service_healthy
+                  service-discovery:
+                    condition: service_healthy
+                environment:
+                  - SPRING_DATASOURCE_URL=jdbc:postgresql://database:5432/trip_db
+                  - SPRING_DATASOURCE_USERNAME=admin
+                  - SPRING_DATASOURCE_PASSWORD=password123
+                  - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://service-discovery:8761/eureka/
+
+              vehicle-service: # Vertente Car Sharing
+                build: ./vehicle-service
+                depends_on:
+                  database:
+                    condition: service_healthy
+                  service-discovery:
+                    condition: service_healthy
+                environment:
+                  - SPRING_DATASOURCE_URL=jdbc:postgresql://database:5432/vehicle_db
+                  - SPRING_DATASOURCE_USERNAME=admin
+                  - SPRING_DATASOURCE_PASSWORD=password123
+                  - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://service-discovery:8761/eureka/
+
+              payment-service:
+                build: ./payment-service
+                depends_on:
+                  database:
+                    condition: service_healthy
+                  service-discovery:
+                    condition: service_healthy
+                environment:
+                  - SPRING_DATASOURCE_URL=jdbc:postgresql://database:5432/payment_db
+                  - SPRING_DATASOURCE_USERNAME=admin
+                  - SPRING_DATASOURCE_PASSWORD=password123
+                  - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://service-discovery:8761/eureka/
+
+              location-service:
+                build: ./location-service
+                depends_on:
+                  database:
+                    condition: service_healthy
+                  service-discovery:
+                    condition: service_healthy
+                environment:
+                  - SPRING_DATASOURCE_URL=jdbc:postgresql://database:5432/location_db
+                  - SPRING_DATASOURCE_USERNAME=admin
+                  - SPRING_DATASOURCE_PASSWORD=password123
+                  - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://service-discovery:8761/eureka/
+                  - MAPBOX_TOKEN=${MAPBOX_TOKEN:-}
+
+  # --- FRONTEND ---
+              frontend:
+                build: ./frontend-service
+                container_name: ms-frontend
+                ports:
+                  - "8090:80" # Acede via http://localhost:8090
+                depends_on:
+                  - api-gateway
+
+volumes:
+  postgres-data:

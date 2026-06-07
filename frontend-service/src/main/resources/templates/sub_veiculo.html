@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes do Veículo</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="container">
+  <div id="navbar-placeholder"></div>
+
+  <div id="loading" style="text-align:center; color:#888; margin-top:50px;">A carregar informações...</div>
+
+  <div id="content" style="display:none;">
+    <div class="glass-card">
+      <div class="car-icon"><i class="fas fa-car"></i></div>
+      <h1 class="car-title" id="v-marca-modelo">--</h1>
+      <div class="car-plate" id="v-matricula">--</div>
+      <br>
+      <div id="v-status" class="status-badge">--</div>
+    </div>
+
+    <h3 style="margin-left:5px; font-size:0.9rem; color:#888; text-transform:uppercase;">Especificações</h3>
+    <div class="details-grid">
+      <div class="detail-item">
+        <i class="fas fa-gas-pump d-icon"></i><span class="d-label">Combustível</span><span class="d-val" id="v-combustivel">--</span>
+      </div>
+      <div class="detail-item">
+        <i class="fas fa-users d-icon"></i><span class="d-label">Lugares</span><span class="d-val" id="v-lugares">--</span>
+      </div>
+      <div class="detail-item">
+        <i class="fas fa-tachometer-alt d-icon"></i><span class="d-label">Consumo</span><span class="d-val" id="v-consumo">--</span>
+        <span style="font-size:0.7rem; color:#666;">kWh/100km</span>
+      </div>
+      <div class="detail-item">
+        <i class="fas fa-tag d-icon"></i><span class="d-label">Preço Base</span><span class="d-val" id="v-preco">--</span>
+        <span style="font-size:0.7rem; color:#666;">€/min</span>
+      </div>
+    </div>
+
+    <h3 style="margin-left:5px; font-size:0.9rem; color:#888; text-transform:uppercase; margin-top:25px;">Localização Atual</h3>
+    <div class="location-box">
+      <div style="display:flex; align-items:center; gap:15px;">
+        <div style="background:rgba(59,130,246,0.2); width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#3b82f6;">
+          <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <div>
+          <div style="font-weight:bold; font-size:0.9rem;">Coordenadas GPS</div>
+          <div style="font-size:0.8rem; color:#aaa;" id="v-coords">-- , --</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/config.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/vehicles.js"></script>
+<script>document.addEventListener('DOMContentLoaded', initVeiculo);</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segurança</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="container">
+    <div id="navbar-placeholder"></div>
+
+    <form id="form-password">
+        <div class="input-group">
+            <label class="label">PASSWORD ATUAL</label>
+            <input type="password" id="current-pass" class="input-box" placeholder="••••••••" required>
+        </div>
+        <div class="input-group">
+            <label class="label">NOVA PASSWORD</label>
+            <input type="password" id="new-pass" class="input-box" placeholder="Nova password" required>
+        </div>
+        <div class="input-group">
+            <label class="label">CONFIRMAR NOVA PASSWORD</label>
+            <input type="password" id="confirm-pass" class="input-box" placeholder="Repetir password" required>
+        </div>
+
+        <button type="submit" class="btn-save">Atualizar Password</button>
+    </form>
+</div>
+
+<script src="/js/config.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/auth.js"></script>
+<script>document.addEventListener('DOMContentLoaded', initSeguranca);</script>
+</body>
+</html>

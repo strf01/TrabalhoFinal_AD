@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <link rel="stylesheet" href="/style.css">
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<div class="login-container">
+
+  <div class="login-card">
+    <div style="font-size: 3rem; margin-bottom: 10px;">🚙</div>
+    <h1>MoveTogether</h1>
+    <p>A tua viagem, à tua maneira.</p>
+
+    <form id="form-login" onsubmit="event.preventDefault();">
+      <input type="text" id="login-username" placeholder="Username" required class="input-box">
+      <input type="password" id="login-password" placeholder="Password" required class="input-box">
+
+      <button type="submit" class="btn-primary" onclick="initLogin()">Entrar</button>
+
+      <div class="toggle-link" onclick="toggleAuth()">Não tens conta? <span>Regista-te</span></div>
+    </form>
+
+    <form id="form-register" class="hidden" onsubmit="event.preventDefault();">
+      <input type="text" id="reg-username" placeholder="Username" required class="input-box">
+      <input type="text" id="reg-name" placeholder="Nome Completo" required class="input-box">
+      <input type="password" id="reg-password" placeholder="Password" required class="input-box">
+
+      <button type="submit" class="btn-primary" style="background: #10b981;" onclick="initRegister()">Criar Conta</button>
+
+      <div class="toggle-link" onclick="toggleAuth()">Já tens conta? <span>Entrar</span></div>
+    </form>
+  </div>
+
+</div>
+
+<script src="/js/config.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/auth.js"></script>
+<script>
+  // Pequena segurança para garantir que o script carregou
+  if (typeof initLogin === 'function') {
+    // Tudo ok
+  } else {
+    console.error("O app.js ainda está com erro ou não carregou.");
+  }
+</script>
+</body>
+</html>

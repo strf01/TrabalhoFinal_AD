@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker compose *)",
+      "Bash(timeout 30 bash -c \"until docker compose logs trip-service 2>&1 | grep -q 'Started TripServiceApplication'; do sleep 2; done\")",
+      "Bash(curl -s http://localhost:8080/api/vehicles/available)",
+      "Bash(curl -s http://localhost:8090/ -o /dev/null -w \"Frontend HTTP: %{http_code}\")",
+      "Bash(curl -s -X POST http://localhost:8080/api/users -H 'Content-Type: application/json' -d '{\"username\":\"teste1\",\"name\":\"Bruno Teste\",\"password\":\"1234\",\"balance\":50.0,\"rating\":5.0,\"isBlocked\":false,\"role\":[\"PASSAGEIRO\"]}')",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s -X POST http://localhost:8080/api/users/login -H 'Content-Type: application/json' -d '{\"username\":\"teste1\",\"password\":\"1234\"}')",
+      "Bash(curl -s -X POST http://localhost:8080/api/vehicles -H 'Content-Type: application/json' -d '{\"matricula\":\"AA-00-AA\",\"marca\":\"Toyota\",\"modelo\":\"Yaris\",\"lugares\":5,\"consumo\":5.5,\"combustivel\":\"Gasolina\",\"estado\":\"INATIVO\"}')",
+      "Bash(curl -s -X POST \"http://localhost:8080/api/payments/topup?userId=6&amount=100\")",
+      "Bash(curl -s -X POST \"http://localhost:8080/api/users/6/vehicles/AA-00-AA\")",
+      "Bash(curl -s -X PUT \"http://localhost:8080/api/vehicles/AA-00-AA/location?lat=38.7223&lon=-9.1393\" -o /dev/null -w \"location: %{http_code}\\\\n\")",
+      "Bash(curl -s -X PATCH \"http://localhost:8080/api/vehicles/AA-00-AA/price?price=0.15\")",
+      "Bash(curl -s -X PUT \"http://localhost:8080/api/vehicles/AA-00-AA/status?status=DISPONIVEL\" -o /dev/null -w \"status: %{http_code}\\\\n\")",
+      "Bash(curl -s -X POST http://localhost:8080/api/users -H 'Content-Type: application/json' -d '{\"username\":\"passageiro1\",\"name\":\"Ana Passageiro\",\"password\":\"1234\",\"balance\":50.0,\"rating\":5.0,\"isBlocked\":false,\"role\":[\"PASSAGEIRO\"]}')",
+      "Bash(curl -s -X POST \"http://localhost:8080/api/rentals/start?userId=7&matricula=AA-00-AA\")",
+      "Bash(curl -s http://localhost:8080/api/vehicles/AA-00-AA)",
+      "Bash(curl -s -X POST \"http://localhost:8080/api/rentals/1/end\")",
+      "Bash(curl -s http://localhost:8080/api/users/7)",
+      "Bash(curl -s -X POST http://localhost:8080/api/users -H 'Content-Type: application/json' -d '{\"username\":\"condutor1\",\"name\":\"Carlos Condutor\",\"password\":\"1234\",\"balance\":20.0,\"rating\":5.0,\"isBlocked\":false,\"role\":[\"CONDUTOR\"]}')",
+      "Bash(curl -s -X POST \"http://localhost:8080/api/users/8/vehicles/AA-00-AA\" -o /dev/null -w \"associate: %{http_code}\\\\n\")",
+      "Bash(curl -s -X PUT \"http://localhost:8080/api/vehicles/AA-00-AA/status?status=INATIVO\" -o /dev/null -w \"inativo: %{http_code}\\\\n\")",
+      "Bash(curl -s -X POST http://localhost:8080/api/trips -H 'Content-Type: application/json' -d '{ *)",
+      "Bash(curl -s -X POST http://localhost:8080/api/trips/1/book -H 'Content-Type: application/json' -d '{\"passengerId\": 7, \"price\": 5.0, \"pickupLat\": 38.72, \"pickupLong\": -9.14}')",
+      "Bash(curl -s http://localhost:8080/api/users/8)"
+    ]
+  }
+}

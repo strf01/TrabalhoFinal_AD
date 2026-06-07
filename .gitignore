@@ -1,0 +1,29 @@
+# --- Build (Maven) ---
+target/
+build/
+*.jar
+*.war
+!**/.mvn/wrapper/maven-wrapper.jar
+
+# --- IDEs ---
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# --- Variaveis de ambiente / segredos ---
+.env
+*.env
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+
+# --- Node (caso seja usado no frontend) ---
+node_modules/

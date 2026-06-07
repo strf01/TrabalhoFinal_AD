@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<div class="container" style="max-width: 800px;"> <div id="navbar-placeholder"></div>
+
+    <div class="admin-header">
+        <div>
+            <h1>Gestão de Utilizadores</h1>
+            <p>Controlo total da frota e permissões</p>
+        </div>
+        <div class="admin-badge">
+            <i class="fas fa-user-shield"></i> ADMIN
+        </div>
+    </div>
+
+    <div id="users-list" class="admin-grid">
+        <div class="loading-state">
+            <i class="fas fa-spinner fa-spin"></i> A carregar utilizadores...
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal-roles" onclick="if(event.target === this) fecharModal()">
+    <div class="modal glass-card">
+        <div class="modal-header">
+            <div class="modal-icon"><i class="fas fa-user-cog"></i></div>
+            <div>
+                <h3 id="modal-username">Editar Utilizador</h3>
+                <p>Permissões de acesso</p>
+            </div>
+        </div>
+
+        <div class="role-selector">
+            <label class="role-option disabled">
+                <input type="checkbox" checked disabled>
+                <div class="role-info">
+                    <strong>Passageiro</strong>
+                    <span>Acesso base</span>
+                </div>
+                <div class="check-circle"><i class="fas fa-check"></i></div>
+            </label>
+
+            <label class="role-option">
+                <input type="checkbox" id="chk-condutor">
+                <div class="role-info">
+                    <strong>Condutor</strong>
+                    <span>Pode conduzir</span>
+                </div>
+                <div class="check-circle"><i class="fas fa-check"></i></div>
+            </label>
+
+            <label class="role-option">
+                <input type="checkbox" id="chk-gestor">
+                <div class="role-info">
+                    <strong>Gestor Frota</strong>
+                    <span>Gere veículos</span>
+                </div>
+                <div class="check-circle"><i class="fas fa-check"></i></div>
+            </label>
+
+            <label class="role-option danger">
+                <input type="checkbox" id="chk-admin">
+                <div class="role-info">
+                    <strong style="color:#ef4444">Admin</strong>
+                    <span>Acesso total</span>
+                </div>
+                <div class="check-circle"><i class="fas fa-check"></i></div>
+            </label>
+        </div>
+
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="fecharModal()">Cancelar</button>
+            <button class="btn-primary" onclick="guardarRoles()">Guardar</button>
+        </div>
+    </div>
+</div>
+
+<script src="/js/config.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/admin.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        if(typeof initAdmin === 'function') initAdmin();
+    });
+</script>
+</body>
+</html>

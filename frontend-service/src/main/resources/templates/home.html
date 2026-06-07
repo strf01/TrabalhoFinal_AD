@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoveTogether</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div id="map"></div>
+
+<div class="floating-panel">
+    <div class="panel-header">
+        <div class="user-info">
+            <span id="header-user">User</span>
+            <span id="header-balance" class="user-balance">0.00€</span>
+        </div>
+        <div class="switch-container">
+            <button class="switch-btn active" id="btn-sharing" onclick="switchMode('sharing')">Alugar</button>
+            <button class="switch-btn" id="btn-pooling" onclick="switchMode('pooling')">Boleias</button>
+        </div>
+    </div>
+
+    <div id="panel-sharing">
+        <div id="sharing-default-state" style="display: flex; flex-direction: column; flex:1; overflow:hidden;">
+            <div id="my-cars-section" class="hidden" style="flex-shrink: 0; max-height: 40vh; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:10px; margin-bottom:10px;">
+                <div class="section-title">Minha Frota 👑</div>
+                <div id="my-cars-list" class="scroll-area" style="max-height: 30vh;"></div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; overflow: hidden;">
+                <div class="section-title">
+                    <span>Disponíveis 🌍</span>
+                    <span id="public-count" style="background:#333; padding:2px 6px; border-radius:6px; font-size:0.7rem;">0</span>
+                </div>
+                <div id="public-cars-list" class="scroll-area" style="flex:1;">
+                    <p style="text-align:center; color:#666; font-size:0.8rem; margin-top:20px;">A procurar...</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="sharing-detail-state" class="hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 id="detail-car-name" style="margin:0; font-size:1.1rem;">Carro</h2>
+                <button onclick="closeDetails()" style="background:none; border:none; color:#aaa; cursor:pointer;"><i class="fas fa-times"></i></button>
+            </div>
+            <div style="color:#888; font-size:0.85rem; margin-bottom:15px;">
+                <span id="detail-subtitle">Publico</span> • <span id="detail-plate" style="color:#fff; background:#333; padding:1px 5px; border-radius:4px;"></span>
+            </div>
+            <div style="display:flex; gap:10px; margin-bottom:10px;">
+                <div style="flex:1; background:rgba(255,255,255,0.05); padding:10px; border-radius:12px; text-align:center;">
+                    <div id="detail-fuel" style="font-size:0.9rem; font-weight:bold;">Combustível</div>
+                    <div style="font-size:0.7rem; color:#aaa;">Energia</div>
+                </div>
+                <div style="flex:1; background:rgba(255,255,255,0.05); padding:10px; border-radius:12px; text-align:center;">
+                    <div id="detail-seats" style="font-size:0.9rem; font-weight:bold;">5</div>
+                    <div style="font-size:0.7rem; color:#aaa;">Lugares</div>
+                </div>
+            </div>
+            <div style="margin: 15px 0; font-size: 1.2rem; font-weight: bold; color: #10b981; text-align: center;">
+                <span id="detail-price-val">0.00</span>€ <span style="font-size:0.8rem; color:#aaa;">/min</span>
+            </div>
+            <div id="action-buttons-area"></div>
+        </div>
+
+        <div id="active-trip-panel">
+            <div style="color:#aaa; font-size:0.9rem; text-transform:uppercase; letter-spacing:1px;">Em Viagem</div>
+            <div class="timer-display" id="trip-timer">00:00</div>
+            <div style="font-size:0.9rem; margin-bottom:10px;">
+                <i class="fas fa-car"></i> <span id="trip-car-name">Veículo</span>
+            </div>
+            <div style="font-size:0.8rem; color:#aaa; margin-bottom:20px;">
+                Custo Atual: <span id="trip-cost" style="color:white; font-weight:bold;">0.00</span>€
+            </div>
+            <button class="btn-action btn-danger" onclick="endRental()">
+                <i class="fas fa-stop-circle"></i> Terminar Viagem
+            </button>
+        </div>
+    </div>
+
+    <div id="panel-pooling">
+        <div id="create-trip-form">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                <span style="font-weight:bold; color:#a855f7">Nova Viagem 📍</span>
+                <i class="fas fa-times" onclick="toggleTripForm()" style="cursor:pointer;"></i>
+            </div>
+
+            <select id="trip-vehicle" class="form-input" onchange="atualizarMaxLugares()">
+                <option value="">Escolher Veículo...</option>
+            </select>
+
+            <div class="input-group-map">
+                <input type="text" id="trip-origin" class="form-input" placeholder="Origem (Ex: Leiria)">
+                <button onclick="ativarSelecaoMapa('origem')" class="btn-map-select" title="Selecionar no Mapa"><i class="fas fa-map-marker-alt"></i></button>
+                <input type="hidden" id="origin-lat"> <input type="hidden" id="origin-lon">
+            </div>
+
+            <div class="input-group-map">
+                <input type="text" id="trip-dest" class="form-input" placeholder="Destino (Ex: Lisboa)">
+                <button onclick="ativarSelecaoMapa('destino')" class="btn-map-select" title="Selecionar no Mapa"><i class="fas fa-map-pin"></i></button>
+                <input type="hidden" id="dest-lat"> <input type="hidden" id="dest-lon">
+            </div>
+
+            <input type="datetime-local" id="trip-time" class="form-input">
+
+            <div style="display:flex; gap:10px;">
+                <input type="number" id="trip-seats" class="form-input" placeholder="Lugares" min="1">
+                <input type="number" id="trip-price" class="form-input" placeholder="€/Lugar" step="0.5">
+            </div>
+
+            <div style="background:rgba(255,255,255,0.05); padding:10px; border-radius:8px; margin-bottom:10px; border:1px dashed #555;">
+                <div style="font-size:0.75rem; color:#aaa; margin-bottom:5px;">SIMULADOR DE PREÇO (Opcional)</div>
+                <div style="display:flex; gap:5px; margin-bottom:5px;">
+                    <input type="number" id="sim-fuel" class="form-input" placeholder="€/Litro (ex: 1.80)" step="0.01" style="margin:0; font-size:0.8rem;">
+                    <input type="number" id="sim-consumption" class="form-input" placeholder="L/100km (ex: 6.0)" step="0.1" style="margin:0; font-size:0.8rem;">
+                </div>
+                <button type="button" onclick="calcularPrecoSugerido()" style="width:100%; background:#333; color:#ccc; border:none; padding:5px; border-radius:6px; cursor:pointer; font-size:0.8rem;">
+                    <i class="fas fa-calculator"></i> Calcular Sugestão
+                </button>
+            </div>
+            <button class="btn-action" style="background:#a855f7; color:white; margin-top:5px;" onclick="criarViagem()">
+                Publicar Boleia 🚀
+            </button>
+        </div>
+
+        <div id="my-booked-section" class="hidden">
+            <div class="section-title" style="color:#10b981;">Minhas Reservas 🎟️</div>
+            <div id="my-bookings-list" style="margin-bottom: 20px;"></div>
+            <div class="section-separator"></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin: 10px 0;">
+            <div class="section-title">Boleias Disponíveis 🛣️</div>
+            <button id="btn-create-trip" onclick="toggleTripForm()" style="background:#333; border:none; color:white; padding:5px 10px; border-radius:8px; cursor:pointer; font-size:0.8rem;">
+                <i class="fas fa-plus"></i> Criar
+            </button>
+        </div>
+
+        <div id="pooling-list" class="scroll-area" style="flex:1;">
+            <p style="text-align:center; color:#666; margin-top:20px;">A carregar viagens...</p>
+        </div>
+    </div>
+</div>
+
+<nav class="dock-nav">
+    <a href="/home.html" class="nav-item active"><i class="fas fa-map-marked-alt"></i></a>
+    <a href="/atividade.html" class="nav-item"><i class="fas fa-chart-pie"></i></a>
+    <a href="/perfil.html" class="nav-item"><i class="fas fa-user"></i></a>
+</nav>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/vehicles.js"></script>
+<script src="/js/trips.js"></script>
+<script src="/js/home.js"></script>
+<script>
+    // Inicializa a página Home quando o DOM estiver pronto
+    document.addEventListener('DOMContentLoaded', initHome);
+</script>
+
+</body>
+</html>

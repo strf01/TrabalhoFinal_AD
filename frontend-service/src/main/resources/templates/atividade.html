@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade Pro</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="container">
+    <div class="header">
+        <h2>Painel Financeiro</h2>
+        <p>Resumo da tua atividade.</p>
+    </div>
+
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <span id="user-balance" class="kpi-val text-green">...</span>
+            <span class="kpi-label">Saldo Atual</span>
+        </div>
+        <div class="kpi-card">
+            <span id="count-trips" class="kpi-val">0</span>
+            <span class="kpi-label">Movimentos</span>
+        </div>
+        <div class="kpi-card">
+            <span id="user-rating" class="kpi-val">...</span>
+            <span class="kpi-label">Rating</span>
+        </div>
+    </div>
+
+    <div class="glass-card" style="height: 200px; padding-bottom:10px;">
+        <canvas id="chartIncome"></canvas>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px; margin-bottom:10px;">
+        <h3 style="color:#888; font-size:0.8rem; font-weight:bold; text-transform:uppercase; margin:0;">Últimos Movimentos</h3>
+
+        <a href="/sub_transacoes.html" class="btn-see-all">Ver Tudo</a>
+    </div>
+
+    <div class="glass-card" style="padding-top: 5px; padding-bottom: 5px;">
+        <div id="lista-historico">
+            <p style="text-align:center; color:#666; font-size:0.8rem;">A carregar...</p>
+        </div>
+    </div>
+</div>
+
+<div id="dock-placeholder"></div> <script src="/js/config.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/payments.js"></script>
+<script>document.addEventListener('DOMContentLoaded', initAtividade);</script>
+</body>
+</html>

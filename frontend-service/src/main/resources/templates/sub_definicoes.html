@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Definições</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="container">
+    <div id="navbar-placeholder"></div>
+
+    <div class="section-title">Gerir as minhas Roles</div>
+
+    <label class="role-option">
+        <input type="checkbox" id="chk-passageiro" value="PASSAGEIRO" disabled>
+        <div class="role-info" style="display:flex; align-items:center; flex:1;">
+            <div class="role-icon">🚶</div>
+            <div class="role-text"><h4>Passageiro</h4><p>Viajar e alugar veículos.</p></div>
+        </div>
+        <div class="role-check"></div>
+    </label>
+
+    <label class="role-option">
+        <input type="checkbox" id="chk-condutor" value="CONDUTOR" onchange="toggleRole(this)">
+        <div class="role-info" style="display:flex; align-items:center; flex:1;">
+            <div class="role-icon">🚗</div>
+            <div class="role-text"><h4>Condutor</h4><p>Oferecer boleias.</p></div>
+        </div>
+        <div class="role-check"></div>
+    </label>
+
+    <label class="role-option">
+        <input type="checkbox" id="chk-gestor_de_frota" value="GESTOR_DE_FROTA" onchange="toggleRole(this)">
+        <div class="role-info" style="display:flex; align-items:center; flex:1;">
+            <div class="role-icon">🏢</div>
+            <div class="role-text"><h4>Gestor de Frota</h4><p>Disponibilizar frota.</p></div>
+        </div>
+        <div class="role-check"></div>
+    </label>
+
+    <p style="text-align: center; color: #555; font-size: 0.8rem; margin-top: 30px;">
+        Ao desativar uma role, as funcionalidades associadas serão ocultadas.
+    </p>
+</div>
+
+<script src="/js/config.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/auth.js"></script>
+<script>document.addEventListener('DOMContentLoaded', initDefinicoes);</script>
+</body>
+</html>
